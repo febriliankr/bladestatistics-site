@@ -91,7 +91,7 @@ try {
 <link rel="preload" as="image" href="/assets/daylight-lake-mobile.webp" media="(max-width: 640px) and (prefers-color-scheme: light)" />
 <link rel="preload" as="image" href="/assets/moonlit-lake-soft.webp" media="(min-width: 641px) and (prefers-color-scheme: dark)" />
 <link rel="preload" as="image" href="/assets/moonlit-lake-soft-mobile.webp" media="(max-width: 640px) and (prefers-color-scheme: dark)" />
-<link rel="stylesheet" href="/assets/landing.css?v=b60037012d9f" />
+<link rel="stylesheet" href="/assets/landing.css?v=79a728eed025" />
 </head>
 <body>
 
@@ -141,6 +141,16 @@ try {
       <div class="cta-menu" id="cta-menu" role="menu" hidden></div>
     </span>
     <span class="note" id="cta-note">macOS e Windows, beta</span>
+    <figure class="desktop-preview hero-preview" role="img" aria-label="Blade Desktop 0.2.45">
+      <picture class="desktop-preview-light">
+        <source media="(max-width: 640px)" srcset="/assets/desktop-025-start-light-mobile.webp" width="540" height="680" />
+        <img src="/assets/desktop-025-start-light.webp" alt="" width="1280" height="820" loading="lazy" decoding="async" />
+      </picture>
+      <picture class="desktop-preview-dark">
+        <source media="(max-width: 640px)" srcset="/assets/desktop-025-start-dark-mobile.webp" width="540" height="680" />
+        <img src="/assets/desktop-025-start-dark.webp" alt="" width="1280" height="820" loading="lazy" decoding="async" />
+      </picture>
+    </figure>
     </div>
 </header>
 <main>
@@ -352,34 +362,9 @@ n = 4171, R2 = 0.2642, adj R2 = 0.2633, F = 299.07, residual SE = 18.840</pre>
     <div class="workspace-layout reveal">
       <div class="workspace-copy"><h2 id="workspace-title">Uno spazio per ogni studio</h2><p>Tieni insieme dati, conversazioni e script R. Cambia progetto senza perdere il filo.</p></div>
       <figure class="preview-stage workspace-preview">
-<div class="mock ws-mock" role="img" aria-label="Illustrazione di due spazi di lavoro con dati, script R e risultati di Study A.">
-          <div class="mw">
-            <div class="mw-bar"><i></i><i></i><i></i><span>Blade Desktop</span></div>
-            <div class="ws-split">
-              <aside class="ws-side">
-                <p class="ws-brand"><img src="/logo.png" alt="" width="20" height="20" />Blade Desktop</p>
-                <span class="ws-new">+ New session</span>
-                <p class="ws-label">Sessions</p>
-                <p class="ws-folder"><svg class="mi" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 4V3h5l1.5 1.5h6.5v9h-13z"/></svg>Study A<small>2</small></p>
-                <p class="ws-session on"><span>CHD risk factors</span><small>2m</small></p>
-                <p class="ws-session"><span>Check assumptions</span><small>1h</small></p>
-                <p class="ws-folder"><svg class="mi" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 4V3h5l1.5 1.5h6.5v9h-13z"/></svg>Study B<small>1</small></p>
-                <p class="ws-session"><span>Survey reliability</span><small>3d</small></p>
-              </aside>
-              <div class="ws-main">
-                <div class="mw-head"><span class="crumb"><svg class="mi" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 4V3h5l1.5 1.5h6.5v9h-13z"/></svg>Study A</span></div>
-                <div class="ws-files">
-                  <p class="ws-title">Study A <span>4 files</span></p>
-                  <ul>
-                    <li><svg class="mi" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z M9.5 1.5V5H13"/></svg><b>framingham.csv</b><span>CSV · 192 KB</span><small>2m</small></li>
-                    <li><svg class="mi" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z M9.5 1.5V5H13"/></svg><b>framingham_analysis.R</b><span>R · 6 KB</span><small>2m</small></li>
-                    <li><svg class="mi" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z M9.5 1.5V5H13"/></svg><b>R_fig3_correlation.png</b><span>PNG · 258 KB</span><small>2m</small></li>
-                    <li><svg class="mi" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z M9.5 1.5V5H13"/></svg><b>framingham_analysis.png</b><span>PNG · 360 KB</span><small>1h</small></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
+        <div class="desktop-preview workspace-screenshot" role="img" aria-label="Analisi di un sondaggio in Blade Desktop con grafici, elenco delle attività e file dei risultati.">
+          <img class="desktop-preview-light" src="/assets/desktop-025-workspace-light.webp" alt="" width="1440" height="900" loading="lazy" decoding="async" />
+          <img class="desktop-preview-dark" src="/assets/desktop-025-workspace-dark.webp" alt="" width="1440" height="900" loading="lazy" decoding="async" />
         </div>
       </figure>
     </div>
@@ -498,8 +483,8 @@ n = 4171, R2 = 0.2642, adj R2 = 0.2633, F = 299.07, residual SE = 18.840</pre>
   </div>
 </footer>
 <noscript><style>.app-preview[hidden]{display:block!important}.preview-panels{display:grid;gap:16px;aspect-ratio:auto;overflow:visible}</style></noscript>
-<script src="/assets/theme.js?v=b60037012d9f" defer></script>
-<script src="/assets/landing.js?v=b60037012d9f" defer></script>
+<script src="/assets/theme.js?v=79a728eed025" defer></script>
+<script src="/assets/landing.js?v=79a728eed025" defer></script>
 
 <script>
 // The download table below is the source of truth; the hero button just points

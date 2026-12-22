@@ -378,7 +378,7 @@ DEMO_BLOCKS = {
     "ask": '<div class="app-preview mock ask-demo" id="preview-ask"',
     "results": '<div class="app-preview mock" id="preview-results"',
     "script": '<div class="app-preview mock script-demo" id="preview-script"',
-    "workspace": '<div class="mock ws-mock"',
+    "workspace": '<div class="desktop-preview workspace-screenshot"',
     "pain": '<figure class="pain reveal">',
     "plans": '<div class="plans reveal">',
 }

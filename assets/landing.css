@@ -247,8 +247,40 @@ h2 {
 }
 .hero-content {
   text-align: center;
-  padding-top: 250px;
-  padding-bottom: 85px;
+  padding-top: 183px;
+  padding-bottom: 64px;
+}
+.desktop-preview {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 18px 52px rgb(24 33 24 / 13%);
+}
+.desktop-preview :is(img, picture) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.desktop-preview .desktop-preview-dark {
+  display: none;
+}
+:root[data-theme="dark"] .desktop-preview .desktop-preview-light {
+  display: none;
+}
+:root[data-theme="dark"] .desktop-preview .desktop-preview-dark {
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .desktop-preview .desktop-preview-light {
+    display: none;
+  }
+  :root:not([data-theme]) .desktop-preview .desktop-preview-dark {
+    display: block;
+  }
+}
+.hero-preview {
+  width: min(100%, 880px);
+  margin: clamp(32px, 6vw, 64px) auto 0;
 }
 .hero h1 {
   max-width: 920px;
@@ -1997,7 +2029,7 @@ h2 {
     font-size: 62px;
   }
   .hero-content {
-    padding-top: 220px;
+    padding-top: 162px;
   }
   .product-layout {
     gap: 45px;
@@ -2081,8 +2113,8 @@ h2 {
     display: none;
   }
   .hero-content {
-    padding-top: clamp(180px, 30svh, 245px);
-    padding-bottom: 80px;
+    padding-top: clamp(102px, 22svh, 156px);
+    padding-bottom: 58px;
   }
   .hero h1 {
     font-size: clamp(37px, 10vw, 60px);
@@ -2282,7 +2314,7 @@ h2 {
     font-size: 36px;
   }
   .hero-content {
-    padding-top: 190px;
+    padding-top: 102px;
   }
   .cta-menu {
     min-width: 270px;

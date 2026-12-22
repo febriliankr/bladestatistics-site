@@ -281,7 +281,7 @@
     "install": "Installation notes",
     "workspaceTitle": "A workspace for each study",
     "workspaceText": "Keep data, conversations, and R scripts together. Switch projects without losing your place.",
-    "workspaceAlt": "Illustration of two workspaces and the data, R script, and results in Study A.",
+    "workspaceAlt": "Survey analysis in Blade Desktop with charts, a task list, and output files.",
     "leadersTitle": "Trusted by leaders",
     "leadersText": "For business decisions and research that needs clear answers.",
     "febrilianQuote": "“Honestly, our data, analysis, and R scripts used to be all over the place. Now everything lives in Blade, so the whole team can just open it and check the results together.”",
