@@ -47,3 +47,62 @@ test('unknown paths and source files return 404; POST cannot write to R2', async
   const r=await fetch('/',{method:'POST'});assert.equal(r.status,405);assert.equal(r.headers.get('allow'),'GET, HEAD')
 })
 test('malformed percent escapes return 400', async () => assert.equal((await fetch('/%zz')).status,400))
+
+const { sendDownloadEmail } = await import('../server/download-email.mjs')
+function emailRequest(body, options = {}) {
+  const host = options.host || 'bladestatistics.com'
+  return new Request('https://' + host + '/api/download-email', {
+    method: 'POST',
+    headers: { Origin: options.origin || 'https://' + host, 'Content-Type': 'application/json', 'CF-Connecting-IP': '192.0.2.4' },
+    body: typeof body === 'string' ? body : JSON.stringify(body),
+  })
+}
+function mailEnv(actor = true, budget = true) {
+  return {
+    BLADE_DOWNLOAD_RESEND_KEY: 'test-key',
+    DOWNLOAD_EMAIL_ACTOR: { limit: async () => ({ success: actor }) },
+    DOWNLOAD_EMAIL_BUDGET: { limit: async () => ({ success: budget }) },
+  }
+}
+
+test('sends one fixed desktop link in the chosen language without accepting a redirect', async () => {
+  let count = 0
+  const result = await sendDownloadEmail(emailRequest({
+    email: 'reader@example.invalid', locale: 'id', url: 'https://wrong.example',
+  }, { host: 'blade.skalatec.com' }), mailEnv(), async (url, request) => {
+    count++
+    assert.equal(url, 'https://api.resend.com/emails')
+    assert.equal(request.headers.Authorization, 'Bearer test-key')
+    const email = JSON.parse(request.body)
+    assert.deepEqual(email.to, ['reader@example.invalid'])
+    assert.ok(email.subject.startsWith('Tautan'))
+    assert.ok(email.text.endsWith('https://blade.skalatec.com/id/#get'))
+    assert.ok(!email.text.includes('wrong.example'))
+    return new Response(null, { status: 201 })
+  })
+  assert.equal(result.status, 204)
+  assert.equal(result.headers.get('cache-control'), 'no-store')
+  assert.equal(count, 1)
+})
+
+test('rejects cross-origin requests, invalid addresses, oversized JSON, and rate-limited requests', async () => {
+  const send = async () => assert.fail('Unexpected email send')
+  for (const [request, config, status] of [
+    [emailRequest({ email: 'reader@example.invalid' }, { origin: 'https://other.example' }), mailEnv(), 403],
+    [emailRequest({ email: 'one@example.invalid,two@example.invalid' }), mailEnv(), 400],
+    [emailRequest(' '.repeat(1100) + '{}'), mailEnv(), 400],
+    [emailRequest({ email: 'reader@example.invalid' }), mailEnv(false), 429],
+    [emailRequest({ email: 'reader@example.invalid' }), mailEnv(true, false), 429],
+  ]) {
+    assert.equal((await sendDownloadEmail(request, config, send)).status, status)
+  }
+})
+
+test('keeps provider errors and submitted email addresses out of the response', async () => {
+  const result = await sendDownloadEmail(emailRequest({ email: 'reader@example.invalid', locale: '__proto__' }), mailEnv(), async (url, request) => {
+    assert.ok(JSON.parse(request.body).text.endsWith('https://bladestatistics.com/#get'))
+    return new Response('private provider details', { status: 401 })
+  })
+  assert.equal(result.status, 503)
+  assert.equal(await result.text(), '')
+})

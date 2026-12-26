@@ -1,3 +1,5 @@
+import { sendDownloadEmail } from '../server/download-email.mjs'
+
 // The account token can't flip the zone's "Always Use HTTPS", so the redirect
 // lives here. Everything else is static files from ./dist, including the
 // billing return pages Xendit sends buyers back to.
@@ -15,6 +17,7 @@ export default {
       url.protocol = 'https:'
       return Response.redirect(url.toString(), 301)
     }
+    if (url.pathname === '/api/download-email') return sendDownloadEmail(request, env)
     if (MOVED[url.pathname]) {
       url.pathname = MOVED[url.pathname]
       return Response.redirect(url.toString(), 301)

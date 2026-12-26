@@ -44,6 +44,8 @@ SIGN_IN = {
 }
 
 # order controls the switcher menu; English first, then by native name
+DOWNLOAD_EMAIL = json.loads((ROOT / 'content' / 'download-email.json').read_text(encoding='utf-8'))
+
 ORDER = ["en", "es", "pt", "fr", "de", "it", "id", "ru", "ar", "hi", "zh", "ja", "ko"]
 
 MAC_SVG = (
@@ -294,6 +296,7 @@ def render(code, c, shell, css, locales, names, site):
     body = shell
     canonical = f"{SITE}/" if code == "en" else f"{SITE}/{code}/"
 
+    landing_pixel = PIXEL_SCRIPT.replace("fbq('init',", "fbq('set', 'autoConfig', false, '%(pixel)s');\nfbq('init',", 1)
     scalars = {
         "lang": c["lang"],
         "dir": c.get("dir", "ltr"),
@@ -317,17 +320,19 @@ def render(code, c, shell, css, locales, names, site):
         "workflowsHref": site["workflowsHref"],
         "nav.signIn": SIGN_IN[code],
         "ctaStrings": json.dumps(
-            {"downloadFor": c["cta"]["downloadFor"], "version": c["cta"]["version"]},
+            {"downloadFor": c["cta"]["downloadFor"], "version": c["cta"]["version"], "locale": code},
             ensure_ascii=False,
         ),
         "langScript": LANG_SCRIPT
         % {"locales": json.dumps(ORDER), "current": code},
-        "pixel": PIXEL_SCRIPT % {"pixel": PIXEL_ID},
+        "pixel": landing_pixel % {"pixel": PIXEL_ID},
     }
     for section in ("meta", "hero", "cta", "shot", "spss", "how", "methods", "trust", "release", "get", "faq", "footer", "simple"):
         for key, value in c[section].items():
             if isinstance(value, str):
                 scalars[f"{section}.{key}"] = value
+    for key, value in DOWNLOAD_EMAIL[code].items():
+        scalars[f"emailDownload.{key}"] = attr(value)
     for key, value in c["trust"]["cross"].items():
         scalars[f"cross.{key}"] = value
 

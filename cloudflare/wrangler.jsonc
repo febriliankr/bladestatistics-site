@@ -1,6 +1,7 @@
 {
   "name": "blade-website",
   "main": "worker.js",
+  "ratelimits": [{"name":"DOWNLOAD_EMAIL_ACTOR","namespace_id":"60246101","simple":{"limit":3,"period":60}},{"name":"DOWNLOAD_EMAIL_BUDGET","namespace_id":"60246102","simple":{"limit":24,"period":60}}],
   "compatibility_date": "2026-10-01",
   "workers_dev": true,
   "r2_buckets": [

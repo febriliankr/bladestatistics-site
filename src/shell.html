@@ -390,6 +390,22 @@ n = 4171, R2 = 0.2642, adj R2 = 0.2633, F = 299.07, residual SE = 18.840</pre>
   <div class="footer-art" aria-hidden="true"></div>
   <div class="download-content wrap">
     <h2>{{cta.get}}</h2><p class="download-lede">{{simple.download}}</p>
+    <section class="desktop-handoff" id="desktop-handoff" aria-labelledby="desktop-handoff-title" hidden>
+      <h2 id="desktop-handoff-title">{{emailDownload.title}}</h2>
+      <p>{{emailDownload.intro}}</p>
+      <form id="desktop-link-form" method="post" action="/api/download-email"
+        data-cta="{{emailDownload.cta}}" data-sent="{{emailDownload.success}}"
+        data-error="{{emailDownload.failure}}" data-limited="{{emailDownload.limited}}" data-copied="{{emailDownload.copied}}">
+        <label for="desktop-link-email">{{emailDownload.email}}</label>
+        <div class="desktop-handoff-fields">
+          <input type="email" id="desktop-link-email" name="email" autocomplete="email" inputmode="email" maxlength="254" required />
+          <button class="btn" type="submit">{{emailDownload.send}}</button>
+        </div>
+      </form>
+      <button class="desktop-handoff-copy" id="desktop-link-copy" type="button">{{emailDownload.copy}}</button>
+      <input id="desktop-link-fallback" aria-label="{{emailDownload.copy}}" readonly dir="ltr" hidden />
+      <p id="desktop-link-status" role="status"></p>
+    </section>
     <div class="dl reveal" id="dl">
       <a data-os="mac" data-arch="arm64" href="https://dl.skalatec.com/0.2.46/blade-desktop-0.2.46-mac-arm64.dmg">
         <span class="os">{{svgMac}} macOS</span>
@@ -438,6 +454,63 @@ n = 4171, R2 = 0.2642, adj R2 = 0.2633, F = 299.07, residual SE = 18.840</pre>
     };
   });
   if (!builds.length) return;
+
+  var device = navigator.userAgentData;
+  var ua = navigator.userAgent || '';
+  var mobile = (device && device.mobile) || /Android|iPhone|iPad|iPod|Windows Phone|IEMobile|Opera Mini/i.test(ua) ||
+    (/Mac/i.test((navigator.platform || '') + ' ' + ua) && navigator.maxTouchPoints > 1);
+  var handoff = document.getElementById('desktop-handoff');
+  if (mobile && handoff) {
+    var form = document.getElementById('desktop-link-form');
+    var status = document.getElementById('desktop-link-status');
+    var copy = document.getElementById('desktop-link-copy');
+    var fallback = document.getElementById('desktop-link-fallback');
+    var submit = form.querySelector('button[type="submit"]');
+    var email = document.getElementById('desktop-link-email');
+    var link = window.location.origin + '/' + (T.locale === 'en' ? '' : T.locale + '/') + '#get';
+    handoff.hidden = false;
+    document.querySelector('.download-content').classList.add('mobile-download');
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      if (a.getAttribute('href') === '#get') a.textContent = form.dataset.cta;
+    });
+    document.getElementById('cta-note').textContent = handoff.querySelector('p').textContent;
+
+    form.addEventListener('submit', async function (event) {
+      event.preventDefault();
+      if (submit.disabled || !form.reportValidity()) return;
+      submit.disabled = true;
+      form.setAttribute('aria-busy', 'true');
+      status.textContent = '';
+      try {
+        var result = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email.value.trim(), locale: T.locale })
+        });
+        status.textContent = result.ok ? form.dataset.sent : result.status === 429 ? form.dataset.limited : form.dataset.error;
+        if (result.ok) form.reset();
+      } catch (error) {
+        status.textContent = form.dataset.error;
+      } finally {
+        submit.disabled = false;
+        form.removeAttribute('aria-busy');
+      }
+    });
+
+    copy.addEventListener('click', async function () {
+      try {
+        await navigator.clipboard.writeText(link);
+        status.textContent = form.dataset.copied;
+      } catch (error) {
+        fallback.hidden = false;
+        fallback.value = link;
+        fallback.focus();
+        fallback.select();
+        fallback.setSelectionRange(0, fallback.value.length);
+      }
+    });
+    return;
+  }
 
   var btn = document.getElementById('cta');
   var more = document.getElementById('cta-more');

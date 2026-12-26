@@ -48,6 +48,7 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window,document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
+fbq('set', 'autoConfig', false, '1373789871610184');
 fbq('init', '1373789871610184');
 fbq('track', 'PageView');
 </script>
@@ -65,7 +66,7 @@ try {
 <link rel="preload" as="image" href="/assets/daylight-lake-mobile.webp" media="(max-width: 640px) and (prefers-color-scheme: light)" />
 <link rel="preload" as="image" href="/assets/moonlit-lake-soft.webp" media="(min-width: 641px) and (prefers-color-scheme: dark)" />
 <link rel="preload" as="image" href="/assets/moonlit-lake-soft-mobile.webp" media="(max-width: 640px) and (prefers-color-scheme: dark)" />
-<link rel="stylesheet" href="/assets/landing.css?v=79a728eed025" />
+<link rel="stylesheet" href="/assets/landing.css?v=d1e21009f790" />
 </head>
 <body>
 
@@ -414,14 +415,14 @@ n = 4171, R2 = 0.2642, adj R2 = 0.2633, F = 299.07, residual SE = 18.840</pre>
   </div>
 </footer>
 <noscript><style>.app-preview[hidden]{display:block!important}.preview-panels{display:grid;gap:16px;aspect-ratio:auto;overflow:visible}</style></noscript>
-<script src="/assets/theme.js?v=79a728eed025" defer></script>
-<script src="/assets/landing.js?v=79a728eed025" defer></script>
+<script src="/assets/theme.js?v=d1e21009f790" defer></script>
+<script src="/assets/landing.js?v=d1e21009f790" defer></script>
 
 <script>
 // The download table below is the source of truth; the hero button just points
 // at whichever row matches the visitor. No JS -> the button still jumps to it.
 (function () {
-  var T = {"downloadFor": "Unduh untuk %s", "version": "versi"};
+  var T = {"downloadFor": "Unduh untuk %s", "version": "versi", "locale": "id"};
 
   var builds = [].map.call(document.querySelectorAll('.dl a[data-os]'), function (a) {
     return {
@@ -434,6 +435,63 @@ n = 4171, R2 = 0.2642, adj R2 = 0.2633, F = 299.07, residual SE = 18.840</pre>
     };
   });
   if (!builds.length) return;
+
+  var device = navigator.userAgentData;
+  var ua = navigator.userAgent || '';
+  var mobile = (device && device.mobile) || /Android|iPhone|iPad|iPod|Windows Phone|IEMobile|Opera Mini/i.test(ua) ||
+    (/Mac/i.test((navigator.platform || '') + ' ' + ua) && navigator.maxTouchPoints > 1);
+  var handoff = document.getElementById('desktop-handoff');
+  if (mobile && handoff) {
+    var form = document.getElementById('desktop-link-form');
+    var status = document.getElementById('desktop-link-status');
+    var copy = document.getElementById('desktop-link-copy');
+    var fallback = document.getElementById('desktop-link-fallback');
+    var submit = form.querySelector('button[type="submit"]');
+    var email = document.getElementById('desktop-link-email');
+    var link = window.location.origin + '/' + (T.locale === 'en' ? '' : T.locale + '/') + '#get';
+    handoff.hidden = false;
+    document.querySelector('.download-content').classList.add('mobile-download');
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      if (a.getAttribute('href') === '#get') a.textContent = form.dataset.cta;
+    });
+    document.getElementById('cta-note').textContent = handoff.querySelector('p').textContent;
+
+    form.addEventListener('submit', async function (event) {
+      event.preventDefault();
+      if (submit.disabled || !form.reportValidity()) return;
+      submit.disabled = true;
+      form.setAttribute('aria-busy', 'true');
+      status.textContent = '';
+      try {
+        var result = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email.value.trim(), locale: T.locale })
+        });
+        status.textContent = result.ok ? form.dataset.sent : result.status === 429 ? form.dataset.limited : form.dataset.error;
+        if (result.ok) form.reset();
+      } catch (error) {
+        status.textContent = form.dataset.error;
+      } finally {
+        submit.disabled = false;
+        form.removeAttribute('aria-busy');
+      }
+    });
+
+    copy.addEventListener('click', async function () {
+      try {
+        await navigator.clipboard.writeText(link);
+        status.textContent = form.dataset.copied;
+      } catch (error) {
+        fallback.hidden = false;
+        fallback.value = link;
+        fallback.focus();
+        fallback.select();
+        fallback.setSelectionRange(0, fallback.value.length);
+      }
+    });
+    return;
+  }
 
   var btn = document.getElementById('cta');
   var more = document.getElementById('cta-more');

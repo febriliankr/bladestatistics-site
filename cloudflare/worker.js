@@ -1,3 +1,5 @@
+import { sendDownloadEmail } from '../server/download-email.mjs'
+
 const TYPES = {
   html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8',
   js: 'text/javascript; charset=utf-8', json: 'application/json; charset=utf-8',
@@ -14,6 +16,7 @@ export default {
       if (url.hostname === 'www.bladestatistics.com') url.hostname = 'bladestatistics.com'
       return Response.redirect(url.toString(), 301)
     }
+    if (url.pathname === '/api/download-email') return sendDownloadEmail(request, env)
     if (!['GET', 'HEAD'].includes(request.method)) {
       return new Response('Method not allowed', { status: 405, headers: { Allow: 'GET, HEAD' } })
     }
