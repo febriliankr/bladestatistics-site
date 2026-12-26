@@ -18,6 +18,7 @@ import pathlib
 import re
 import shutil
 import sys
+import urllib.parse
 
 ROOT = pathlib.Path(__file__).parent
 SITE = "https://bladestatistics.com"
@@ -65,6 +66,20 @@ WIN_SVG = (
 # The id is public by design — it ships in client JS on every page — so it
 # lives here rather than in an env var. Nothing else about the ads setup
 # belongs in this repo: it is public, and access tokens never go in it.
+# Blade's sales WhatsApp: digits only, country code first (62812...). Empty
+# hides the "ask before you pay" link on the pricing page.
+WHATSAPP_NUMBER = ""
+
+
+def whatsapp_ask():
+    if not WHATSAPP_NUMBER:
+        return ""
+    if not WHATSAPP_NUMBER.isdigit():
+        sys.exit("WHATSAPP_NUMBER must be digits only, country code first")
+    text = urllib.parse.quote("Hi, I have a question about Blade Pro.")
+    return f' <a href="https://wa.me/{WHATSAPP_NUMBER}?text={text}">Questions before you pay? Ask us on WhatsApp</a>.'
+
+
 PIXEL_ID = "1373789871610184"
 
 PIXEL_SCRIPT = """<script>
@@ -661,7 +676,7 @@ def build_site(key, site, shell, css, doc_css, base_locales, names):
 
     for name, src in PAGES.items():
         (out_root / name).mkdir(parents=True, exist_ok=True)
-        (out_root / name / "index.html").write_text(render_doc(src, css, doc_css), encoding="utf-8")
+        (out_root / name / "index.html").write_text(render_doc(src, css, doc_css, {"whatsappAsk": whatsapp_ask()}), encoding="utf-8")
     # The success page hands a web buyer the installers directly; lifted from the
     # homepage so a release bump updates both.
     dl = extract_element(en_page, '<div class="dl reveal" id="dl">').replace(" reveal", "", 1)

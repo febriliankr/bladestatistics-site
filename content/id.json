@@ -12,10 +12,10 @@
     "ogImage": "https://bladestatistics.com/share/id.jpg"
   },
   "hero": {
-    "h1a": "Agen AI khusus untuk ",
-    "h1em": "analisis statistik",
+    "h1a": "Olah data skripsi ",
+    "h1em": "tanpa bingung pilih uji",
     "h1b": "",
-    "lede": "Blade mengerjakan bagian terberatnya, jadi Anda bisa fokus menemukan insight yang penting."
+    "lede": "Tanya dengan bahasa biasa. Blade memilih metode dan menyebut alasannya, R menghitung setiap angka, dan keluaran APA siap Anda laporkan."
   },
   "cta": {
     "get": "Unduh Blade",
@@ -282,8 +282,9 @@
     "workspaceTitle": "Satu ruang kerja untuk setiap studi",
     "workspaceText": "Simpan data, percakapan, dan skrip R bersama. Pindah proyek tanpa kehilangan progres.",
     "workspaceAlt": "Analisis survei di Blade Desktop dengan grafik, daftar tugas, dan berkas hasil.",
-    "leadersTitle": "Dipercaya para pemimpin",
+    "leadersTitle": "Dari tim pertama pengguna Blade",
     "leadersText": "Untuk keputusan bisnis dan riset yang membutuhkan jawaban jelas.",
+    "makerNote": "pembuat Blade",
     "febrilianQuote": "“Dulu data, analisis, sama skrip R kita kececer di mana-mana. Sekarang semua masuk Blade, jadi satu tim tinggal buka dan cek hasilnya bareng. Simpel banget sih.”",
     "elvanQuote": "“Jujur paling males kalau mau lanjutin riset terus harus nyari data sama catatan satu-satu. Di Blade udah ngumpul semua, tinggal gas lanjut.”",
     "priceTitle": "Dari data mentah ke hasil yang siap dilaporkan",

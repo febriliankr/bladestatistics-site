@@ -131,8 +131,8 @@ try {
       <a class="nav-cta" href="#get"><svg class="dl-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Get Blade</a>
     </nav>
     <div class="hero-content wrap">
-    <h1>Specialized AI agents for <em>statistical analysis</em></h1>
-    <p class="lede">Blade handles the heavy lifting so you can focus on discovering insights that matter.</p>
+    <h1>Analyse research data <em>without guessing the test</em></h1>
+    <p class="lede">Ask in plain language. Blade picks the method and says why, R computes every number, and you get APA output ready to report.</p>
     <span class="cta">
       <a class="btn" id="cta" href="#get">Get Blade</a>
       <button class="btn caret" id="cta-more" type="button" aria-haspopup="menu" aria-controls="cta-menu" aria-expanded="false" aria-label="Other downloads" hidden>
@@ -410,12 +410,12 @@ n = 4171, R2 = 0.2642, adj R2 = 0.2633, F = 299.07, residual SE = 18.840</pre>
 
   <section class="leaders-section" id="leaders" aria-labelledby="leaders-title">
     <div class="wrap">
-      <div class="leaders-intro reveal"><h2 id="leaders-title">Trusted by leaders</h2><p>For business decisions and research that needs clear answers.</p></div>
+      <div class="leaders-intro reveal"><h2 id="leaders-title">From Blade's first teams</h2><p>For business decisions and research that needs clear answers.</p></div>
       <div class="leaders-grid reveal">
         <article class="leader-profile" aria-labelledby="leader-febrilian">
           <p class="leader-company">Skala</p>
           <div class="leader-quote"><blockquote>“Honestly, our data, analysis, and R scripts used to be all over the place. Now everything lives in Blade, so the whole team can just open it and check the results together.”</blockquote></div>
-          <div class="leader-person"><img class="leader-photo" src="/assets/febrilian-profile.jpg" alt="" width="64" height="64" loading="lazy" /><div><h3 id="leader-febrilian">Febrilian</h3><p class="leader-role">CEO, Skala</p></div></div>
+          <div class="leader-person"><img class="leader-photo" src="/assets/febrilian-profile.jpg" alt="" width="64" height="64" loading="lazy" /><div><h3 id="leader-febrilian">Febrilian</h3><p class="leader-role">CEO, Skala (makers of Blade)</p></div></div>
         </article>
         <article class="leader-profile" aria-labelledby="leader-elvan">
           <p class="leader-company">Risetku</p>
@@ -554,7 +554,15 @@ n = 4171, R2 = 0.2642, adj R2 = 0.2633, F = 299.07, residual SE = 18.840</pre>
           body: JSON.stringify({ email: email.value.trim(), locale: T.locale })
         });
         status.textContent = result.ok ? form.dataset.sent : result.status === 429 ? form.dataset.limited : form.dataset.error;
-        if (result.ok) form.reset();
+        if (result.ok) {
+          form.reset();
+          // On a phone this email is the conversion: it is how an Instagram
+          // visitor gets Blade onto a computer. Reporting it as a Lead gives
+          // the ads something better to optimise for than a page view.
+          try {
+            if (typeof fbq === 'function') fbq('track', 'Lead', { content_name: 'desktop_link', locale: T.locale });
+          } catch (err) {}
+        }
       } catch (error) {
         status.textContent = form.dataset.error;
       } finally {

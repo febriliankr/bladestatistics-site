@@ -12,10 +12,10 @@
     "ogImage": "https://bladestatistics.com/share/en.jpg"
   },
   "hero": {
-    "h1a": "Specialized AI agents for ",
-    "h1em": "statistical analysis",
+    "h1a": "Analyse research data ",
+    "h1em": "without guessing the test",
     "h1b": "",
-    "lede": "Blade handles the heavy lifting so you can focus on discovering insights that matter."
+    "lede": "Ask in plain language. Blade picks the method and says why, R computes every number, and you get APA output ready to report."
   },
   "cta": {
     "get": "Get Blade",
@@ -282,8 +282,9 @@
     "workspaceTitle": "A workspace for each study",
     "workspaceText": "Keep data, conversations, and R scripts together. Switch projects without losing your place.",
     "workspaceAlt": "Survey analysis in Blade Desktop with charts, a task list, and output files.",
-    "leadersTitle": "Trusted by leaders",
+    "leadersTitle": "From Blade's first teams",
     "leadersText": "For business decisions and research that needs clear answers.",
+    "makerNote": "makers of Blade",
     "febrilianQuote": "“Honestly, our data, analysis, and R scripts used to be all over the place. Now everything lives in Blade, so the whole team can just open it and check the results together.”",
     "elvanQuote": "“Picking a study back up used to mean digging through files for the data and notes. With Blade it's all already there, I just continue.”",
     "priceTitle": "From raw data to results you can report",

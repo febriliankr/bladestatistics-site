@@ -410,12 +410,12 @@ n = 4171, R2 = 0.2642, adj R2 = 0.2633, F = 299.07, residual SE = 18.840</pre>
 
   <section class="leaders-section" id="leaders" aria-labelledby="leaders-title">
     <div class="wrap">
-      <div class="leaders-intro reveal"><h2 id="leaders-title">La confiance des dirigeants</h2><p>Pour les décisions et les recherches qui exigent des réponses claires.</p></div>
+      <div class="leaders-intro reveal"><h2 id="leaders-title">Les premières équipes sur Blade</h2><p>Pour les décisions et les recherches qui exigent des réponses claires.</p></div>
       <div class="leaders-grid reveal">
         <article class="leader-profile" aria-labelledby="leader-febrilian">
           <p class="leader-company">Skala</p>
           <div class="leader-quote"><blockquote>« Blade réunit les données, l’analyse et le script R pour que notre équipe puisse suivre chaque résultat. »</blockquote></div>
-          <div class="leader-person"><img class="leader-photo" src="/assets/febrilian-profile.jpg" alt="" width="64" height="64" loading="lazy" /><div><h3 id="leader-febrilian">Febrilian</h3><p class="leader-role">CEO, Skala</p></div></div>
+          <div class="leader-person"><img class="leader-photo" src="/assets/febrilian-profile.jpg" alt="" width="64" height="64" loading="lazy" /><div><h3 id="leader-febrilian">Febrilian</h3><p class="leader-role">CEO, Skala (créateurs de Blade)</p></div></div>
         </article>
         <article class="leader-profile" aria-labelledby="leader-elvan">
           <p class="leader-company">Risetku</p>
@@ -554,7 +554,15 @@ n = 4171, R2 = 0.2642, adj R2 = 0.2633, F = 299.07, residual SE = 18.840</pre>
           body: JSON.stringify({ email: email.value.trim(), locale: T.locale })
         });
         status.textContent = result.ok ? form.dataset.sent : result.status === 429 ? form.dataset.limited : form.dataset.error;
-        if (result.ok) form.reset();
+        if (result.ok) {
+          form.reset();
+          // On a phone this email is the conversion: it is how an Instagram
+          // visitor gets Blade onto a computer. Reporting it as a Lead gives
+          // the ads something better to optimise for than a page view.
+          try {
+            if (typeof fbq === 'function') fbq('track', 'Lead', { content_name: 'desktop_link', locale: T.locale });
+          } catch (err) {}
+        }
       } catch (error) {
         status.textContent = form.dataset.error;
       } finally {
