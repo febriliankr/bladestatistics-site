@@ -14,8 +14,10 @@
 <meta name="color-scheme" content="dark light" />
 {{css}}
 {{docCss}}
+<script>if (window.WebGLRenderingContext) document.documentElement.classList.add("dither");</script>
 </head>
 <body>
+<div class="doc-band" aria-hidden="true" data-dither="band" data-dither-calm=".doc > .back, .doc > h1, .doc > .updated"></div>
 
 <div class="wrap">
   <article class="doc">
@@ -201,5 +203,6 @@
   </footer>
 </div>
 
+<script src="/assets/dither.js?v={{designVersion}}" defer></script>
 </body>
 </html>

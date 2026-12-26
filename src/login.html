@@ -17,14 +17,15 @@
 })();
 </script>
 {{pixel}}
-<link rel="preload" as="image" href="/assets/footer-garden.webp" media="(prefers-color-scheme: light)" />
-<link rel="preload" as="image" href="/assets/moonlit-lake-soft.webp" media="(prefers-color-scheme: dark)" />
+<script>if (window.WebGLRenderingContext) document.documentElement.classList.add("dither");</script>
+<link rel="preload" as="image" href="/assets/footer-garden-mobile.webp" media="(prefers-color-scheme: light)" />
+<link rel="preload" as="image" href="/assets/moonlit-lake-soft-mobile.webp" media="(prefers-color-scheme: dark)" />
 <link rel="stylesheet" href="/assets/landing.css?v={{designVersion}}" />
 <link rel="stylesheet" href="/assets/auth.css?v={{designVersion}}" />
 </head>
 <body class="auth-split">
 <div class="split">
-  <div class="split-art" aria-hidden="true"></div>
+  <div class="split-art" aria-hidden="true" data-dither="panel"></div>
   <div class="split-side">
     <div class="split-top">
       <a class="wordmark split-brand" href="/"><img src="/logo.png" alt="" width="28" height="28" /><span>Blade</span></a>
@@ -149,6 +150,7 @@
   </div>
 </div>
     <script src="/assets/theme.js?v={{designVersion}}"></script>
+    <script src="/assets/dither.js?v={{designVersion}}" defer></script>
     <script src="/assets/auth.js?v={{designVersion}}"></script>
     <script>
       (function () {

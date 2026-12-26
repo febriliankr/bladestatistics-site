@@ -600,3 +600,9 @@
     margin-inline-start: 0;
   }
 }
+
+/* Animated dither (assets/dither.js): the dots replace the painting; the
+   panel colour holds its place until they arrive. */
+.dither .split-art[data-dither]:not([data-plain])::before {
+  display: none;
+}

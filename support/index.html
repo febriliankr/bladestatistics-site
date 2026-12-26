@@ -539,7 +539,35 @@
 </style>
 
 <style>
-  .doc { padding: 64px 0 0; }
+  /* Body copy: soft on the dark page, and dark enough to read on the light one. */
+  :root { --doc-text: #c9c9cd; }
+  @media (prefers-color-scheme: light) { :root { --doc-text: #3d3d43; } }
+
+  /* A strip of the homepage landscape across the top. assets/dither.js redraws
+     it in dots that thin away behind the title; without WebGL the painting
+     fades out under a mask instead. */
+  .doc-band {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 400px;
+    overflow: hidden;
+    pointer-events: none;
+    background: url('/assets/daylight-lake-mobile.webp') center 30% / cover no-repeat;
+    -webkit-mask-image: linear-gradient(#000 30%, transparent);
+    mask-image: linear-gradient(#000 30%, transparent);
+  }
+  @media (prefers-color-scheme: dark) {
+    .doc-band { background-image: url('/assets/moonlit-lake-soft-mobile.webp'); }
+  }
+  .dither .doc-band:not([data-plain]) {
+    background: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .doc-band > canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+  body > .wrap { position: relative; z-index: 1; }
+  .doc { padding: 200px 0 0; }
+  @media (max-width: 640px) { .doc { padding-top: 150px; } .doc-band { height: 300px; } }
   .doc .back { color: var(--muted); text-decoration: none; font-size: 14px; }
   .doc .back:hover { color: var(--fg); }
   .doc h1 { margin: 28px 0 8px; max-width: none; font-size: clamp(30px, 5vw, 42px); }
@@ -548,7 +576,7 @@
     margin: 44px 0 12px; font-size: 21px; letter-spacing: -.015em; font-weight: 640;
   }
   .doc h3 { margin: 28px 0 8px; font-size: 16.5px; font-weight: 620; }
-  .doc p, .doc li { color: #c9c9cd; }
+  .doc p, .doc li { color: var(--doc-text); }
   .doc li { margin: 6px 0; }
   .doc a { color: var(--brand-ink); }
   .doc .lead { font-size: 17.5px; color: var(--muted); }
@@ -563,15 +591,17 @@
     vertical-align: top;
   }
   .doc th { color: var(--fg); font-weight: 620; white-space: nowrap; }
-  .doc td { color: #c9c9cd; }
+  .doc td { color: var(--doc-text); }
   .doc .tw { overflow-x: auto; }
   .doc code {
     background: var(--code-bg); border-radius: 5px; padding: 1px 5px; font-size: 13.5px;
   }
 </style>
 
+<script>if (window.WebGLRenderingContext) document.documentElement.classList.add("dither");</script>
 </head>
 <body>
+<div class="doc-band" aria-hidden="true" data-dither="band" data-dither-calm=".doc > .back, .doc > h1, .doc > .updated"></div>
 <main class="wrap">
   <article class="doc">
     <a class="back" href="/">&larr; Blade Statistics</a>
@@ -603,5 +633,6 @@
     <span class="spacer">PT Riset Digital Nusantara</span>
   </footer>
 </main>
+<script src="/assets/dither.js?v=45c43e61a4a6" defer></script>
 </body>
 </html>

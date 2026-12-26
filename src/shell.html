@@ -34,16 +34,15 @@ try {
 } catch (e) {}
 </script>
 <meta name="theme-color" content="#f8f7f3" />
-<link rel="preload" as="image" href="/assets/daylight-lake.webp" media="(min-width: 641px) and (prefers-color-scheme: light)" />
-<link rel="preload" as="image" href="/assets/daylight-lake-mobile.webp" media="(max-width: 640px) and (prefers-color-scheme: light)" />
-<link rel="preload" as="image" href="/assets/moonlit-lake-soft.webp" media="(min-width: 641px) and (prefers-color-scheme: dark)" />
-<link rel="preload" as="image" href="/assets/moonlit-lake-soft-mobile.webp" media="(max-width: 640px) and (prefers-color-scheme: dark)" />
+<script>if (window.WebGLRenderingContext) document.documentElement.classList.add("dither");</script>
+<link rel="preload" as="image" href="/assets/daylight-lake-mobile.webp" media="(prefers-color-scheme: light)" />
+<link rel="preload" as="image" href="/assets/moonlit-lake-soft-mobile.webp" media="(prefers-color-scheme: dark)" />
 <link rel="stylesheet" href="/assets/landing.css?v={{designVersion}}" />
 </head>
 <body>
 
 <header class="hero">
-  <div class="hero-landscape" aria-hidden="true"></div>
+  <div class="hero-landscape" aria-hidden="true" data-dither="hero"></div>
     <nav class="nav wrap" aria-label="Primary">
       <a class="wordmark" href="/" aria-label="Blade"><img class="logo" src="/logo.png" alt="" width="32" height="32" /><span>Blade</span></a>
       <div class="nav-links">
@@ -387,7 +386,7 @@ n = 4171, R2 = 0.2642, adj R2 = 0.2633, F = 299.07, residual SE = 18.840</pre>
 </main>
 
 <footer class="landscape-footer" id="get">
-  <div class="footer-art" aria-hidden="true"></div>
+  <div class="footer-art" aria-hidden="true" data-dither="footer"></div>
   <div class="download-content wrap">
     <h2>{{cta.get}}</h2><p class="download-lede">{{simple.download}}</p>
     <section class="desktop-handoff" id="desktop-handoff" aria-labelledby="desktop-handoff-title" hidden>
@@ -436,6 +435,7 @@ n = 4171, R2 = 0.2642, adj R2 = 0.2633, F = 299.07, residual SE = 18.840</pre>
 <noscript><style>.app-preview[hidden]{display:block!important}.preview-panels{display:grid;gap:16px;aspect-ratio:auto;overflow:visible}</style></noscript>
 <script src="/assets/theme.js?v={{designVersion}}" defer></script>
 <script src="/assets/landing.js?v={{designVersion}}" defer></script>
+<script src="/assets/dither.js?v={{designVersion}}" defer></script>
 
 <script>
 // The download table below is the source of truth; the hero button just points

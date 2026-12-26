@@ -28,9 +28,10 @@ fbq('track', 'PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none" alt=""
 src="https://www.facebook.com/tr?id=1373789871610184&ev=PageView&noscript=1" /></noscript>
-<link rel="preload" as="image" href="/assets/daylight-lake.webp" media="(min-width: 641px)" />
-<link rel="preload" as="image" href="/assets/daylight-lake-mobile.webp" media="(max-width: 640px)" />
-<link rel="stylesheet" href="/assets/landing.css?v=d1e21009f790" />
+<script>if (window.WebGLRenderingContext) document.documentElement.classList.add("dither");</script>
+<link rel="preload" as="image" href="/assets/daylight-lake-mobile.webp" media="(prefers-color-scheme: light)" />
+<link rel="preload" as="image" href="/assets/moonlit-lake-soft-mobile.webp" media="(prefers-color-scheme: dark)" />
+<link rel="stylesheet" href="/assets/landing.css?v=45c43e61a4a6" />
 <style>
   /* Pricing reuses the homepage system (landing.css): the daylight landscape,
      logo-orange buttons, warm panels, and the plan cards. Only page-specific
@@ -149,7 +150,7 @@ src="https://www.facebook.com/tr?id=1373789871610184&ev=PageView&noscript=1" /><
 <body>
 
 <header class="hero pricing-hero">
-  <div class="hero-landscape" aria-hidden="true"><picture><source media="(max-width: 640px)" srcset="/assets/daylight-lake-mobile.webp" /><img src="/assets/daylight-lake.webp" alt="" width="1536" height="1024" fetchpriority="high" /></picture></div>
+  <div class="hero-landscape" aria-hidden="true" data-dither="hero"><picture><source media="(max-width: 640px)" srcset="/assets/daylight-lake-mobile.webp" /><img src="/assets/daylight-lake.webp" alt="" width="1536" height="1024" fetchpriority="high" /></picture></div>
   <nav class="nav wrap" aria-label="Primary">
     <a class="wordmark" href="/" aria-label="Blade Statistics home"><img class="logo" src="/logo.png" alt="" width="32" height="32" /><span>Blade</span></a>
     <div class="nav-links">
@@ -387,5 +388,6 @@ src="https://www.facebook.com/tr?id=1373789871610184&ev=PageView&noscript=1" /><
 })();
 </script>
 
+<script src="/assets/dither.js?v=45c43e61a4a6" defer></script>
 </body>
 </html>

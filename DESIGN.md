@@ -92,3 +92,21 @@ Generated with the built-in imagegen tool, using the original moonlit image as
 the edit target. Final prompt:
 
 > Use case: style-transfer. Edit target: supplied moonlit lake artwork used behind UI text. Make this same nighttime landscape substantially softer and quieter, with much subtler detail. Preserve the exact composition, moon position and scale, mountain and shoreline geometry, 1536x1024 framing and dark navy bottom fade. Use broad, delicate watercolor washes with misty atmospheric edges, lower local contrast, muted desaturated slate-blue tones. Simplify mountain textures, trees, foreground flowers, rocks, water ripples and cloud edges into gentle suggested shapes. Stars should be very sparse and faint. Give the moon a diffused, subdued glow with minimal visible surface detail; its reflection should be soft and restrained. Retain enough shape to read as a lake and mountains at night. Calm, airy painterly softness, not a digital blur or fog filter; no crisp microtexture, no dramatic highlights, no text, no UI. Bottom quarter fades to near-black navy #10141c.
+
+## Animated dither
+
+`assets/dither.js` redraws the existing paintings (the 900 px `-mobile.webp`
+versions) as a fine dot grid with an 8×8 Bayer threshold, after the dithered
+artwork on polaasuh.com. Each tick the dots requantise the light, so wind in the
+flowers and willows, ripples and glints on the lake, a light band that sweeps
+across every nine seconds, the sun or moon glow, and a lamp at the pointer run
+through them as a shimmer. Stars and fireflies appear at night, pollen by day.
+Dots assemble outward from the horizon on load, thin out behind headings, and
+dissolve into the page at the edges instead of the old white gradient overlays.
+
+The head script adds `.dither` when WebGL exists, and a soft colour wash holds
+the place until the first frame. A box that cannot get a WebGL context gets
+`data-plain` and shows the painting. Reduced motion renders one still frame;
+offscreen boxes stop drawing; a device that stays well under half speed keeps a
+still frame. Regions such as the lake, sway areas and light source are listed per
+painting in `PAINTINGS` at the top of the script.

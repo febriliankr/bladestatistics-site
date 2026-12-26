@@ -373,7 +373,7 @@ HIDDEN_PAGES = {
 def design_version():
     """Cache-busting hash for the shared stylesheets and scripts."""
     assets = ROOT / "assets"
-    names = ("landing.css", "landing.js", "theme.js", "auth.css", "auth.js")
+    names = ("landing.css", "landing.js", "theme.js", "auth.css", "auth.js", "dither.js")
     return hashlib.sha256(b"".join((assets / n).read_bytes() for n in names)).hexdigest()[:12]
 
 

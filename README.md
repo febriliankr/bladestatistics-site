@@ -79,6 +79,13 @@ The landscapes and four app previews were generated with GPT Image. The previews
 
 The preview uses native disclosure controls. `assets/landing.js` changes the image when a step opens. Without JavaScript, all three preview images are shown.
 
+The landscapes are drawn as an animated ordered-dither dot grid by
+`assets/dither.js` (WebGL): the homepage hero and download footer, the pricing,
+account and billing heroes, the sign-in panel, and a banner on the legal pages.
+Any element with `data-dither="hero|footer|panel|band"` gets it. Without WebGL
+the painting stays as before; reduced motion draws one still frame; offscreen
+boxes pause.
+
 Hero entrances and section reveals respect reduced motion. The download dropdown can cross the hero boundary and remains above the following section.
 
 ## Releases

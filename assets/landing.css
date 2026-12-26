@@ -2800,3 +2800,49 @@ h2 {
 .desktop-handoff .btn:disabled { cursor: wait; opacity: .65; }
 .desktop-handoff-copy { border: 0; padding: 9px 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
 #desktop-link-status { min-height: 1.5em; margin: 8px 0 0; }
+
+/* ---- Animated dither ----
+   assets/dither.js redraws the landscapes as an ordered-dither dot grid. The
+   head script adds .dither where WebGL exists; until the dots arrive, a soft
+   wash of the same painting holds its place. If WebGL fails, the box gets
+   data-plain and the painting stands there as before. The dots dissolve into
+   the page at the edges themselves, so the white fades step aside. */
+:root {
+  --hero-wash: linear-gradient(180deg, #e7edf1 0%, #f6f1e6 13%, #f6ebdb 26%, #e3dcd3 38%, #e7dfd0 50%, #f1e7d6 60%, var(--bg) 96%);
+  --footer-wash: linear-gradient(180deg, var(--bg) 0%, #f8f3e7 26%, #f1ecdd 56%, var(--bg) 86%);
+}
+:root[data-theme='dark'] {
+  --hero-wash: linear-gradient(180deg, #131f38 0%, #23304a 13%, #2d3953 26%, #212e46 38%, #253145 50%, #2b384d 60%, var(--bg) 96%);
+  --footer-wash: linear-gradient(180deg, var(--bg) 0%, #1b2640 36%, #182235 62%, var(--bg) 86%);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --hero-wash: linear-gradient(180deg, #131f38 0%, #23304a 13%, #2d3953 26%, #212e46 38%, #253145 50%, #2b384d 60%, var(--bg) 96%);
+    --footer-wash: linear-gradient(180deg, var(--bg) 0%, #1b2640 36%, #182235 62%, var(--bg) 86%);
+  }
+}
+[data-dither] > canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.dither .hero-landscape[data-dither]:not([data-plain]) {
+  background: var(--hero-wash);
+  animation: none;
+}
+.dither .hero-landscape[data-dither]:not([data-plain]) > picture {
+  display: none;
+}
+.dither .footer-art[data-dither]:not([data-plain]) {
+  background: var(--footer-wash);
+}
+.dither :is(.hero, .auth-page):has(> .hero-landscape[data-dither]:not([data-plain]))::before,
+.dither .landscape-footer:has(> .footer-art[data-dither]:not([data-plain]))::before {
+  display: none;
+}
+.dither .landscape-footer:has(> .footer-art[data-dither]:not([data-plain])) {
+  background: var(--bg);
+}
